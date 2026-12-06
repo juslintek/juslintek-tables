@@ -1,20 +1,36 @@
 <?php
 /**
- * Uninstall gratis-tables.
+ * Uninstall juslintek-tables.
  *
- * Removes all plugin data: options, custom tables, and scheduled events.
+ * Removes all plugin options, table posts, and post meta cleanly on SQLite and MySQL.
  */
 
-defined('WP_UNINSTALL_PLUGIN') || exit;
+defined( 'ABSPATH' ) || exit;
+defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
 global $wpdb;
 
-// Remove plugin options.
+// Remove plugin options (current and legacy prefixes).
 // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-$wpdb->query($wpdb->prepare("DELETE FROM {$wpdb->options} WHERE option_name LIKE %s", 'gratis_tables_%'));
+$wpdb->query(
+    $wpdb->prepare(
+        "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s ESCAPE '!' OR option_name LIKE %s ESCAPE '!'",
+        'juslintek!_tables!_%',
+        'gratis!_tables!_%'
+    )
+);
 
-// Remove custom post type data.
-// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-$wpdb->query($wpdb->prepare("DELETE FROM {$wpdb->posts} WHERE post_type = %s", 'gratis_table'));
-// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-$wpdb->query("DELETE FROM {$wpdb->postmeta} WHERE post_id NOT IN (SELECT ID FROM {$wpdb->posts})");
+// Remove custom post type data and associated post meta via WordPress API.
+do {
+    $juslintek_tables_post_ids = get_posts([
+        'post_type'      => ['jltek_table', 'gratis_table'],
+        'post_status'    => 'any',
+        'posts_per_page' => 100,
+        'fields'         => 'ids',
+        'no_found_rows'  => true,
+    ]);
+    $juslintek_tables_batch_count = count($juslintek_tables_post_ids);
+    foreach ($juslintek_tables_post_ids as $juslintek_tables_post_id) {
+        wp_delete_post((int) $juslintek_tables_post_id, true);
+    }
+} while (100 === $juslintek_tables_batch_count);

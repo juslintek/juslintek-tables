@@ -1,4 +1,4 @@
-=== Gratis Tables ===
+=== Juslintek Tables ===
 Contributors: juslintek
 Tags: tables, data table, sortable, responsive, csv
 Requires at least: 6.4
@@ -12,32 +12,23 @@ Build sortable, searchable, and responsive data tables in WordPress with CSV imp
 
 == Description ==
 
-Sortable, searchable, responsive data tables block.
-
-Part of the Gratis suite — a collection of free, no-upsell WordPress plugins.
+Juslintek Tables provides CSV-backed data tables with keyboard-accessible column sorting, live search filtering, and responsive styling.
 
 **Features:**
 
 * CSV-backed data tables
 * Sortable, keyboard-accessible column headers
-* Searchable and responsive
-* Shortcode embedding
-
-**Philosophy:**
-
-Everything is free. No "Pro" version, no locked features, no nag screens. Optional managed cloud services may be offered separately to cover infrastructure costs.
+* Searchable and responsive markup
+* Shortcode embedding (`[juslintek-table]`)
+* WP-CLI import and listing (`wp juslintek-tables`)
 
 == Installation ==
 
-1. Upload the plugin folder to `/wp-content/plugins/`.
+1. Upload the plugin folder to `/wp-content/plugins/juslintek-tables/`.
 2. Activate the plugin through the **Plugins** menu in WordPress.
-3. Configure it from its settings screen in the WordPress admin.
+3. Create tables under **Tables** and configure defaults under **Tables -> Settings**.
 
 == Frequently Asked Questions ==
-
-= Is this plugin really free? =
-
-Yes. Everything is free — no "Pro" version, no locked features, and no nag screens. Optional managed cloud services may be offered separately to cover infrastructure costs.
 
 = Does this plugin make external HTTP requests? =
 
@@ -45,7 +36,7 @@ No. This plugin runs entirely locally and does not phone home or send analytics.
 
 = Where do I get support? =
 
-Open an issue on the plugin's GitHub repository.
+Open an issue on the plugin's [GitHub repository](https://github.com/juslintek/juslintek-tables).
 
 == Changelog ==
 

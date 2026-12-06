@@ -1,13 +1,13 @@
 <?php declare(strict_types=1);
 
-namespace Gratis\Tables\CLI;
+namespace Juslintek\Tables\CLI;
 
-use Gratis\Tables\TableBlock;
+use Juslintek\Tables\TableBlock;
 
 defined('ABSPATH') || exit;
 
 /**
- * WP-CLI helpers for Gratis Tables.
+ * WP-CLI helpers for Juslintek Tables.
  */
 final class TablesCommand {
 
@@ -61,7 +61,7 @@ final class TablesCommand {
         $title = (string) ($assoc_args['title'] ?? basename($file, '.csv'));
         $id = TableBlock::importCSV($csv, $title);
         if ($id) {
-            \WP_CLI::success("Table #{$id} created: {$title}. Use [gratis-table id={$id}]");
+            \WP_CLI::success("Table #{$id} created: {$title}. Use [juslintek-table id={$id}]");
         } else {
             \WP_CLI::error('Failed to import.');
         }

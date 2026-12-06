@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-namespace Gratis\Tables;
+namespace Juslintek\Tables;
 
 defined('ABSPATH') || exit;
 
@@ -9,22 +9,22 @@ defined('ABSPATH') || exit;
  */
 final class MetaBox {
 
-    private const NONCE_ACTION = 'gratis_tables_save_meta';
-    private const NONCE_FIELD  = 'gratis_tables_meta_nonce';
+    private const NONCE_ACTION = 'juslintek_tables_save_meta';
+    private const NONCE_FIELD  = 'juslintek_tables_meta_nonce';
 
     /** Register the meta boxes. */
     public static function register(): void {
         add_meta_box(
-            'gratis-tables-data',
-            __('Table Data (CSV)', 'gratis-tables'),
+            'juslintek-tables-data',
+            __('Table Data (CSV)', 'juslintek-tables'),
             [__CLASS__, 'renderData'],
             TableBlock::POST_TYPE,
             'normal',
             'high'
         );
         add_meta_box(
-            'gratis-tables-shortcode',
-            __('Shortcode', 'gratis-tables'),
+            'juslintek-tables-shortcode',
+            __('Shortcode', 'juslintek-tables'),
             [__CLASS__, 'renderShortcode'],
             TableBlock::POST_TYPE,
             'side',
@@ -46,14 +46,14 @@ final class MetaBox {
         }
         $csv = implode("\n", $lines);
 
-        echo '<p class="description">' . esc_html__('First row is treated as the header. One row per line, comma-separated.', 'gratis-tables') . '</p>';
-        echo '<textarea name="gt_csv" rows="12" class="widefat code" style="font-family:monospace">' . esc_textarea($csv) . '</textarea>';
+        echo '<p class="description">' . esc_html__('First row is treated as the header. One row per line, comma-separated.', 'juslintek-tables') . '</p>';
+        echo '<textarea name="juslintek_tables_csv" rows="12" class="widefat code" style="font-family:monospace">' . esc_textarea($csv) . '</textarea>';
     }
 
     /** Render the shortcode reference. */
     public static function renderShortcode(\WP_Post $post): void {
-        echo '<p>' . esc_html__('Embed this table with:', 'gratis-tables') . '</p>';
-        echo '<input type="text" class="widefat code" readonly value="' . esc_attr('[gratis-table id="' . (int) $post->ID . '"]') . '" onclick="this.select()">';
+        echo '<p>' . esc_html__('Embed this table with:', 'juslintek-tables') . '</p>';
+        echo '<input type="text" class="widefat code" readonly value="' . esc_attr('[juslintek-table id="' . (int) $post->ID . '"]') . '" onclick="this.select()">';
     }
 
     /** Persist the CSV editor contents. */
@@ -70,12 +70,12 @@ final class MetaBox {
         if (!current_user_can('edit_post', $post_id) || TableBlock::POST_TYPE !== $post->post_type) {
             return;
         }
-        if (!isset($_POST['gt_csv'])) {
+        if (!isset($_POST['juslintek_tables_csv'])) {
             return;
         }
 
         // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce verified above; per-cell sanitisation happens in TableBlock::saveData().
-        $csv  = (string) wp_unslash($_POST['gt_csv']);
+        $csv  = (string) wp_unslash($_POST['juslintek_tables_csv']);
         $data = TableBlock::parseCSV($csv);
         TableBlock::saveData($post_id, $data);
     }
